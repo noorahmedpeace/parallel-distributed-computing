@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bus timetable</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1d2733; }
+    form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1.5rem; }
+    label { display: grid; gap: .25rem; }
+    select, button { font: inherit; padding: .5rem .75rem; }
+    button { background: #14532d; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .6rem .4rem; border-bottom: 1px solid #d5dbe1; }
+    .fare { text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>Bus timetable</h1>
+  <form>
+    <label>From
+      <select name="from">
+        <option value="">Any city</option>
+        {% for city in from_cities %}<option {% if city == start %}selected{% endif %}>{{ city }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>To
+      <select name="to">
+        <option value="">Any city</option>
+        {% for city in to_cities %}<option {% if city == end %}selected{% endif %}>{{ city }}</option>{% endfor %}
+      </select>
+    </label>
+    <button>Search</button>
+  </form>
+  {% if trips %}
+  <table>
+    <tr><th>From</th><th>To</th><th>Departs</th><th class="fare">Fare</th></tr>
+    {% for trip in trips %}
+    <tr><td>{{ trip.from }}</td><td>{{ trip.to }}</td><td>{{ trip.departs }}</td><td class="fare">Rs {{ "{:,}".format(trip.fare) }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No bus on this route.</p>
+  {% endif %}
+</body>
+</html>
