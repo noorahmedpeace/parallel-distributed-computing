@@ -1,0 +1,4 @@
+# Chapter 3 and 6 use only the standard library
+mpi4py
+impi-rt; sys_platform == "win32"
+flask==3.1.*
